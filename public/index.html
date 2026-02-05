@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Frelas</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen" class="login-container">
+        <button class="theme-toggle-login" onclick="toggleTheme()" title="Mudar Tema">
+            <i class="ph-fill ph-moon"></i>
+        </button>
+
+        <div class="login-card">
+            <div class="login-icon"><i class="ph-bold ph-rocket-launch"></i></div>
+            <h2 id="login-title">Entrar no Sistema</h2>
+            
+            <div class="login-inputs">
+                <input type="email" id="email" class="login-input" placeholder="Seu e-mail">
+                <input type="password" id="password" class="login-input" placeholder="Sua senha">
+                
+                <button type="button" class="btn-primary" id="auth-btn" onclick="handleAuth()">
+                    Entrar
+                </button>
+            </div>
+            
+            <span class="link-toggle" onclick="toggleAuthMode()" id="toggle-msg">
+                Não tem conta? Cadastre-se
+            </span>
+        </div>
+    </div>
+
+    <div id="app-screen" class="app-container hidden">
+        <header>
+            <div class="logo">
+                <i class="ph-bold ph-rocket-launch"></i>
+                <h1>Top Frelas</h1>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn btn-export" onclick="exportarRelatorio()" title="Baixar Excel">
+                    <i class="ph-bold ph-microsoft-excel-logo"></i>
+                </button>
+                <button class="icon-btn" onclick="toggleTheme()" id="theme-btn-app" title="Mudar Tema">
+                    <i class="ph-fill ph-moon"></i>
+                </button>
+                <button class="btn-logout" onclick="logout()">
+                    Sair <i class="ph-bold ph-sign-out"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <div class="stat-card recebido">
+                <small><i class="ph-fill ph-coins"></i> Total Recebido</small>
+                <span class="stat-value text-grad-green" id="total-pago">R$ 0,00</span>
+            </div>
+            <div class="stat-card pendente">
+                <small><i class="ph-fill ph-hourglass-high"></i> Pendente</small>
+                <span class="stat-value text-grad-blue" id="total-pendente">R$ 0,00</span>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <div class="field"><label>Cliente</label><input type="text" id="client" placeholder="Nome do Cliente"></div>
+            <div class="field"><label>Projeto</label><input type="text" id="title" placeholder="Título do Projeto"></div>
+            <div class="field"><label>Valor (R$)</label><input type="number" id="value" placeholder="0,00"></div>
+            <div class="field"><label>Vencimento</label><input type="date" id="dueDate"></div>
+            <button class="btn-add" onclick="salvarProjeto()" title="Salvar">
+                <i class="ph-bold ph-plus"></i>
+            </button>
+        </div>
+
+        <div class="search-bar">
+            <div class="search-input-container">
+                <i class="ph-bold ph-magnifying-glass"></i>
+                <input type="text" class="search-input" id="search" placeholder="Buscar..." onkeyup="filtrarProjetos()">
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" onclick="setFiltro('todos')" id="btn-todos">Todos</button>
+                <button class="filter-btn" onclick="setFiltro('pendente')" id="btn-pendente">Pendentes</button>
+                <button class="filter-btn" onclick="setFiltro('pago')" id="btn-pago">Pagos</button>
+            </div>
+        </div>
+
+        <div id="lista-projetos"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
